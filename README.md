@@ -99,12 +99,12 @@ List of current styling options that can be overwritten:
 	--a11y-cookie-yes-blocked-embed-radius: var(--radius-theme, var(--a11y-cookie-yes-border-radius));
 	--a11y-cookie-yes-blocked-embed-tint-color: var(--color-primary, var(--a11y-cookie-yes-primary-color));
 	--a11y-cookie-yes-vimeo-icon-color: #fff;
-	--a11y-cookie-yes-vimeo-icon-font-family: 'Font Awesome 6 Brands';
+	--a11y-cookie-yes-vimeo-icon-font-family: var( --fa-family-brands, 'Font Awesome 6 Brands' );
 	--a11y-cookie-yes-vimeo-icon-size: 4rem;
 	--a11y-cookie-yes-vimeo-icon-unicode: '\f27d';
 	--a11y-cookie-yes-youtube-icon: '\f167';
 	--a11y-cookie-yes-youtube-icon-color: #fff;
-	--a11y-cookie-yes-youtube-icon-font-family: 'Font Awesome 6 Brands';
+	--a11y-cookie-yes-youtube-icon-font-family: var( --fa-family-brands, 'Font Awesome 6 Brands' );
 	--a11y-cookie-yes-youtube-icon-font-size: 4rem;
 ```
 
