@@ -382,21 +382,20 @@ export default class A11yCookieYes {
 		);
 		if ( ! preferenceCenter ) return;
 
-		const labelByTitle = () => {
-			if ( ! preferenceCenter.hasAttribute( 'aria-label' ) ) return;
+		this.labelPreferenceCenterByTitle( preferenceCenter );
 
-			preferenceCenter.removeAttribute( 'aria-label' );
-			preferenceCenter.setAttribute(
-				'aria-labelledby',
-				this.MODAL_TITLE_ID
-			);
-		};
-
-		labelByTitle();
-
-		new MutationObserver( labelByTitle ).observe( preferenceCenter, {
+		new MutationObserver( () =>
+			this.labelPreferenceCenterByTitle( preferenceCenter )
+		).observe( preferenceCenter, {
 			attributeFilter: [ 'aria-label' ],
 		} );
+	}
+
+	private labelPreferenceCenterByTitle( preferenceCenter: Element ): void {
+		if ( ! preferenceCenter.hasAttribute( 'aria-label' ) ) return;
+
+		preferenceCenter.removeAttribute( 'aria-label' );
+		preferenceCenter.setAttribute( 'aria-labelledby', this.MODAL_TITLE_ID );
 	}
 
 	/**
