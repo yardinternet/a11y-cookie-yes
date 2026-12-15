@@ -50,6 +50,7 @@ export default class A11yCookieYes {
 		'.cky-show-desc-btn, .cky-hide-desc-btn';
 	private MODAL_TITLE_ID: string = 'yard-cky-modal-title';
 	private MODAL_TITLE_CSS: string = '.cky-preference-title';
+	private MODAL_PREFERENCE_CENTER_CSS: string = '.cky-preference-center';
 	private MODAL_ACCORDION_CSS: string = '.cky-accordion';
 	private MODAL_ACCORDION_BTN_CSS: string = '.cky-accordion-btn';
 	private MODAL_ACCORDION_OPEN_CSS: string = '.cky-accordion-active';
@@ -135,6 +136,7 @@ export default class A11yCookieYes {
 		// Modal
 		this.observeModal();
 		this.changeModal();
+		this.changePreferenceCenter();
 		this.observeShowMoreLessDescription();
 		this.observeAccordions();
 		this.changeModalTitleToH2();
@@ -255,9 +257,11 @@ export default class A11yCookieYes {
 	}
 
 	/**
-	 * A11y: Add dialog role and aria-labelledby to the banner
+	 * A11y: Add dialog role and aria-labelledby to the banner. The aria-label is removed because
+	 * CookieYes hardcodes it in English.
 	 */
 	private changeBanner(): void {
+		this.cookieBanner?.removeAttribute( 'aria-label' );
 		this.cookieBanner?.setAttribute( 'role', 'dialog' );
 		this.cookieBanner?.setAttribute(
 			'aria-labelledby',
@@ -366,6 +370,33 @@ export default class A11yCookieYes {
 			'aria-labelledby',
 			this.MODAL_TITLE_ID
 		);
+	}
+
+	/**
+	 * A11y: CookieYes gives the preference center a hardcoded English aria-label and sets it again
+	 * every time the modal opens. Refer to the visible title instead.
+	 */
+	private changePreferenceCenter(): void {
+		const preferenceCenter = this.cookieModal?.querySelector(
+			this.MODAL_PREFERENCE_CENTER_CSS
+		);
+		if ( ! preferenceCenter ) return;
+
+		const labelByTitle = () => {
+			if ( ! preferenceCenter.hasAttribute( 'aria-label' ) ) return;
+
+			preferenceCenter.removeAttribute( 'aria-label' );
+			preferenceCenter.setAttribute(
+				'aria-labelledby',
+				this.MODAL_TITLE_ID
+			);
+		};
+
+		labelByTitle();
+
+		new MutationObserver( labelByTitle ).observe( preferenceCenter, {
+			attributeFilter: [ 'aria-label' ],
+		} );
 	}
 
 	/**
